@@ -8,4 +8,4 @@ Booking and service inquiry links open [@mishridecor](https://www.instagram.com/
 
 ## Image assets
 
-The hero and eight gallery photos are AI-generated visual concepts. The gallery labels them as inspiration. WebP files live under `assets/`. The site brand mark is `assets/mark.svg`.
+The hero and eight gallery photos are AI-generated visual concepts. The gallery labels them as inspiration. WebP files live under `assets/`. The header uses the supplied Mishri logo in `assets/logo.webp`.

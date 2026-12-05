@@ -4,8 +4,8 @@ The website is a single static page. Serve this folder with `python -m http.serv
 
 ## Bookings
 
-Booking and service inquiry links open the [@mishridecor Instagram chat](https://ig.me/m/mishridecor) in the Instagram app. The booking section also links to the profile for desktop visitors.
+Booking and service inquiry links open the [@mishridecor Instagram chat](https://ig.me/m/mishridecor) in the Instagram app. The contact section also offers WhatsApp click-to-chat, email, and the Instagram profile for desktop visitors.
 
-## Image assets
+## Gallery and assets
 
-The hero and eight gallery photos are AI-generated visual concepts. The gallery labels them as inspiration. WebP files live under `assets/`. The header uses the supplied Mishri logo in `assets/logo.webp`.
+The gallery uses Instagram’s public profile embed for @mishridecor. The profile link remains usable if the embed is blocked. The hero is an AI-generated decor concept, the featured review photo shows a real baby shower, and the header uses the supplied Mishri logo.

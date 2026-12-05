@@ -1,1 +1,112 @@
-const cfg=window.MISHRI||{};document.querySelector('#year').textContent=new Date().getFullYear();const menu=document.querySelector('.menu'),nav=document.querySelector('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));if('IntersectionObserver'in window){document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e))}document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{const group=b.closest('section');group.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));group.querySelectorAll('.tile').forEach(t=>t.hidden=b.dataset.filter!=='All'&&t.dataset.category!==b.dataset.filter)}));const dialog=document.querySelector('#lightbox');document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{dialog.querySelector('img').src=t.dataset.image;dialog.querySelector('img').alt=t.dataset.caption;dialog.querySelector('p').textContent=t.dataset.caption;dialog.showModal()}));dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});if(cfg.instagram){document.querySelectorAll('[data-instagram]').forEach(a=>{a.href=cfg.instagram;a.target='_blank';a.rel='noopener'});document.querySelector('#social-note')?.remove()}if(cfg.whatsapp){const a=document.querySelector('[data-whatsapp]');a.href='https://wa.me/'+cfg.whatsapp.replace(/\D/g,'');a.setAttribute('aria-label','Chat on WhatsApp');a.target='_blank';a.rel='noopener'}const form=document.querySelector('#inquiry');if(form){const event=new URLSearchParams(location.search).get('event');if(event&&Array.from(form.elements.event.options).some(o=>o.value===event))form.elements.event.value=event;form.addEventListener('submit',async e=>{e.preventDefault();const status=document.querySelector('#form-status'),btn=form.querySelector('button');const data=Object.fromEntries(new FormData(form));if(!cfg.formEndpoint){if(cfg.email){location.href='mailto:'+cfg.email+'?subject='+encodeURIComponent('Mishri consultation inquiry')+'&body='+encodeURIComponent(Object.entries(data).map(([k,v])=>k+': '+v).join('\n'));status.textContent='Your email app should open. Please send the draft to complete your inquiry.'}else status.textContent='Online inquiries are not connected yet. No information has been sent.';return}btn.disabled=true;status.textContent='Sending…';try{const r=await fetch(cfg.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw Error();status.textContent='Thank you! Your inquiry has been submitted.';form.reset()}catch{status.textContent='Unable to send your inquiry. Please try again.'}finally{btn.disabled=false}})}
+const config = window.MISHRI || {};
+const menu = document.querySelector('.menu');
+const nav = document.querySelector('#nav');
+const form = document.querySelector('#inquiry');
+const dialog = document.querySelector('#lightbox');
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+}
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+
+const filters = document.querySelectorAll('.filters button');
+const tiles = document.querySelectorAll('.tile');
+for (const button of filters) {
+  button.addEventListener('click', () => {
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
+    for (const tile of tiles) {
+      tile.hidden = button.dataset.filter !== 'All' && tile.dataset.category !== button.dataset.filter;
+    }
+  });
+}
+
+const preview = dialog.querySelector('img');
+for (const tile of tiles) {
+  tile.addEventListener('click', () => {
+    preview.src = tile.dataset.image;
+    preview.alt = tile.dataset.caption;
+    dialog.querySelector('p').textContent = tile.dataset.caption;
+    dialog.showModal();
+  });
+}
+dialog.querySelector('button').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) dialog.close();
+});
+
+const phone = (config.whatsapp || '').replace(/\D/g, '');
+const links = {
+  email: config.email && 'mailto:' + config.email,
+  whatsapp: phone && 'https://wa.me/' + phone,
+  instagram: config.instagram
+};
+for (const [key, href] of Object.entries(links)) {
+  if (!href) continue;
+  const link = document.querySelector('[data-' + key + ']');
+  link.href = href;
+  link.hidden = false;
+  link.parentElement.hidden = false;
+}
+
+const eventPicker = form.elements.namedItem('event');
+function selectEvent(value) {
+  if (Array.from(eventPicker.options).some(option => option.value === value)) {
+    eventPicker.value = value;
+  }
+}
+selectEvent(new URLSearchParams(location.search).get('event'));
+for (const link of document.querySelectorAll('[data-event]')) {
+  link.addEventListener('click', () => selectEvent(decodeURIComponent(link.dataset.event)));
+}
+
+if (config.formEndpoint || config.email) form.hidden = false;
+if (!form.hidden || Object.values(links).some(Boolean)) {
+  document.querySelector('#contact-unavailable').hidden = true;
+}
+
+const status = document.querySelector('#form-status');
+const submit = form.querySelector('button[type="submit"]');
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+
+  if (!config.formEndpoint) {
+    if (!config.email) return;
+    const body = Object.entries(data)
+      .filter(([, value]) => value)
+      .map(([key, value]) => key + ': ' + value)
+      .join('\n');
+    location.href = links.email + '?subject=' + encodeURIComponent('Mishri consultation inquiry')
+      + '&body=' + encodeURIComponent(body);
+    status.textContent = 'Send the draft from your email app to complete your inquiry.';
+    return;
+  }
+
+  submit.disabled = true;
+  status.textContent = 'Sending…';
+  try {
+    const response = await fetch(config.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error('Inquiry rejected');
+    form.reset();
+    status.textContent = 'Thank you. Your inquiry has been received.';
+  } catch {
+    status.textContent = 'Your inquiry could not be sent. Please try again.';
+  } finally {
+    submit.disabled = false;
+  }
+});

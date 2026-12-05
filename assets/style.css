@@ -35,36 +35,130 @@ nav a{white-space:nowrap}
 .brand img{width:138px;height:82px;object-fit:contain}
 @media(max-width:800px){.brand img{width:112px;height:68px}}
 
-.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.review{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px;background:#fffaf6;border:1px solid #e6d5c8;border-top:2px solid #b58b56}
-.review blockquote,.review p{margin:0}
-.review figcaption{color:var(--wine);font-size:13px}
-.review figcaption span{display:block;color:#62534c}
-@media(max-width:800px){.review-grid{grid-template-columns:1fr}}
+.social-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  align-items: center;
+  gap: clamp(30px, 7vw, 96px);
+  background: #f5e8de;
+}
 
-.featured-event{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center;margin-bottom:28px}
-.featured-event img{height:auto;border-radius:4px}
-.featured-event h3{font-size:clamp(24px,3vw,34px)}
-.featured-quote blockquote{margin:0}
-.featured-quote p{margin-bottom:12px}
-.featured-quote figcaption{color:var(--wine);font-size:13px;font-weight:600}
-.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:800px){.featured-event,.review-grid{grid-template-columns:1fr}.featured-event>figure{max-width:420px}}
+.showcase-intro p { max-width: 32ch; color: #59453d; }
+.showcase-intro .btn { gap: 12px; min-height: 46px; }
+.instagram-feed { min-width: 0; }
+.instagram-feed .instagram-media {
+  display: block;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.instagram-feed blockquote:empty,
+.instagram-feed:not(:has(iframe)) { display: none; }
+.social-showcase:not(:has(iframe)) { grid-template-columns: 1fr; }
 
-.gallery-inspiration{margin-top:48px}
+.client-reviews { background: #f9eee5; }
+.client-reviews .section-head { max-width: none; text-align: left; }
+.featured-event, .review {
+  background: #fffbf7;
+  border: 1px solid #ead8ca;
+  border-radius: 12px;
+}
+.featured-event {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.featured-event > figure {
+  height: 100%;
+  min-height: 210px;
+  position: relative;
+}
+.featured-event > figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.featured-review-copy { padding: clamp(22px, 4vw, 48px); min-width: 0; }
+.featured-event h3 { font-size: clamp(24px, 2.7vw, 33px); }
+.featured-quote blockquote, .review blockquote { margin: 0; }
+.featured-quote p { margin: 0 0 14px; }
+.review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.review p { margin: 0; }
+.review figcaption, .featured-quote figcaption { color: var(--wine); font-size: 13px; font-weight: 600; }
+.review figcaption span { display: block; color: #62534c; font-weight: 400; }
 
-/* Keep the three event photos in one row or stack them at phone widths. */
-.event-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
-@media(max-width:640px){.event-gallery{grid-template-columns:1fr}}
+.contact {
+  background: #431627;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: start;
+  gap: clamp(24px, 6vw, 90px);
+}
+.contact-intro > p { max-width: 47ch; }
+.contact-intro .service-area { color: #ead4dd; font-size: 14px; }
+.contact-channels {
+  min-width: 0;
+  background: #fff8f2;
+  color: var(--ink);
+  border-radius: 12px;
+  padding: clamp(18px, 4vw, 34px);
+}
+.contact-channels h3 { margin-bottom: 12px; color: var(--wine); }
+.whatsapp-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.whatsapp-links li { margin: 0; }
+.whatsapp-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 46px;
+  padding: 8px 14px;
+  background: #e9f2eb;
+  border: 1px solid #d2e2d5;
+  border-radius: 6px;
+  color: #154b34;
+  font-weight: 600;
+}
+.whatsapp-links a:hover { background: #dbece0; }
+.contact-alternatives {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 12px 18px;
+  border-top: 1px solid #e8d5ca;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.contact-alternatives h3 { font: 600 13px/1.3 Poppins, Arial, sans-serif; margin-bottom: 5px; }
+.contact-alternatives a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 13px;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.contact-alternatives .desktop-profile { color: #62534c; }
 
-.instagram-feed{width:min(100%,540px);margin-inline:auto;text-align:center}
-.instagram-feed .instagram-media{width:100%!important;min-width:0!important;margin:0 auto 20px!important}
-.instagram-feed blockquote:empty{display:none}
-.instagram-feed .textlink{display:inline-block}
+@media (max-width: 800px) {
+  .social-showcase, .contact, .review-grid, .featured-event { grid-template-columns: minmax(0, 1fr); }
+  .instagram-feed { width: min(100%, 540px); margin-inline: auto; }
+  .featured-event > figure { height: auto; min-height: 0; aspect-ratio: 2 / 1; }
+}
 
-.instagram-chat-fallback{margin:12px 0 0;font-size:13px}
-.instagram-chat-fallback a{text-decoration:underline}
-
-.contact-options h3{margin-bottom:12px}
-.whatsapp-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}
-.contact-options p a{text-decoration:underline;overflow-wrap:anywhere}
+@media (max-width: 430px) {
+  .contact-alternatives { grid-template-columns: minmax(0, 1fr); }
+}

@@ -2,9 +2,9 @@
 
 The website is a single static page. Serve this folder with `python -m http.server 8000` and open `http://localhost:8000/`. GitHub Pages can publish the repository root without a build step. The old Services and Portfolio URLs forward visitors to the corresponding sections, including bookmarked service and contact links.
 
-## Inquiries
+## Bookings
 
-Set the verified contact details in `assets/config.js`. The inquiry form appears when a form endpoint or email is configured. The endpoint must accept a JSON POST and return a successful HTTP status only after accepting the inquiry. With email alone, the form opens a draft in the visitor's email app. WhatsApp and Instagram links appear when configured. Keep credentials out of client-side files and test actual delivery before announcing the inquiry form.
+Booking and service inquiry links open [@mishridecor](https://www.instagram.com/mishridecor/) on Instagram, where visitors can send a DM.
 
 ## Image assets
 

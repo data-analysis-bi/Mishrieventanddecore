@@ -4,7 +4,7 @@ The website is a single static page. Serve this folder with `python -m http.serv
 
 ## Bookings
 
-Booking and service inquiry links open [@mishridecor](https://www.instagram.com/mishridecor/) on Instagram, where visitors can send a DM.
+Booking and service inquiry links open the [@mishridecor Instagram chat](https://ig.me/m/mishridecor) in the Instagram app. The booking section also links to the profile for desktop visitors.
 
 ## Image assets
 
